@@ -1,0 +1,27 @@
+{
+  "name": "yajuclient",
+  "version": "1.0.0",
+  "description": "とあるゲームのクライアントMod",
+  "main": "client.js",
+  "scripts": {
+    "build": "node copy-public.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sharkbot-neko/YajuClient.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/sharkbot-neko/YajuClient/issues"
+  },
+  "homepage": "https://github.com/sharkbot-neko/YajuClient#readme",
+  "devDependencies": {
+    "@types/chrome": "^0.3.9",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}
