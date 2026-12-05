@@ -19,7 +19,6 @@ class Event {
         const commandData = registerCommands.get(commandName)
 
         if (commandData) {
-            console.log(commandData)
             commandData.execute(commands)
         } else {
             this.client.notify(`[System] 不明なコマンド🥺`)
@@ -41,9 +40,36 @@ class Event {
                     return
                 };
 
-                const command = prompt("コマンドを入力: ", "/");
-                if (!command) return;
-                this.processCommand(command);
+                const inputBar = this.client.showCommandBar("/");
+                if (!inputBar) {
+                    this.client.notify("入力バーの呼び出し失敗")
+                    return
+                }
+
+                function removeInputBar() {
+                    try {
+                        inputBar?.remove()
+                    } catch {}
+                }
+
+                inputBar.addEventListener('keydown', (e) => {
+                    if (e.key == "Escape") {
+                        removeInputBar();
+                        return
+                    }
+
+                    if (e.isComposing || e.key !== 'Enter') return;
+
+                    const command = (inputBar as HTMLInputElement).value;
+                    if (!command) return;
+                    this.processCommand(command);
+
+                    removeInputBar();
+                })
+
+                inputBar.addEventListener("blur", () => {
+                    removeInputBar();
+                });
                 return;
             }
         })

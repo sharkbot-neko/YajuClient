@@ -17,8 +17,9 @@ class YajuClient {
     }
 
     init() {
-        this.notify("[System] YajuClient!")
-        this.notify("[System] Created by ねこDev")
+        this.notify("[System] YajuClient is Ready.");
+        this.notify("[System] Created by ねこDev");
+        this.notify("[System] 「/」キーでコマンドを入力できます。")
 
         this.register();
     }
@@ -75,6 +76,37 @@ class YajuClient {
         setTimeout(() => {
             text.remove();
         }, 5000);
+    }
+
+    showCommandBar(defaultInput: string = "/") {
+        const hud = this.getHud();
+        if (!hud) return;
+
+        var comamndsInput = document.getElementById("client-commands-input");
+        if (comamndsInput) return comamndsInput;
+
+        comamndsInput = document.createElement("input");
+        Object.assign(comamndsInput.style, {
+            display: "sticky",
+            padding: "1px",
+            marginTop: "8px",
+            borderRadius: "6px",
+            fontSize: "14px",
+            zIndex: "9999",
+            pointerEvents: "none",
+            position: "fixed",
+            color: "#ffffff",
+            backgroundColor: "rgba(0, 0, 0, 0.3)",
+            bottom: "0",
+        });
+        comamndsInput.id = "client-commands-input"
+        hud.appendChild(comamndsInput);
+
+        comamndsInput.focus();
+
+        comamndsInput.textContent = defaultInput;
+
+        return comamndsInput;
     }
 
     register() {
