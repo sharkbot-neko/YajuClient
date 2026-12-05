@@ -80,7 +80,7 @@ class YajuClient {
     register() {
         // コマンドイベントの登録
         new CommandsEvent(this).register();
-
+        
         // コマンドの登録
         registerCommands(this);
     }
