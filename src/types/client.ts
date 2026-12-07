@@ -1,0 +1,1 @@
+export type OnElementCreatedCallback = (elem: Element) => void;

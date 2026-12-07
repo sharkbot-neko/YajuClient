@@ -2,6 +2,8 @@ import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import { writeFile, readFile, cp } from 'node:fs/promises';
 
+import { replaceJs } from './patch/replace.js';
+
 execSync("npx esbuild src/loader.ts --bundle --format=iife --platform=browser --target=chrome120 --outfile=dist/loader.js");
 
 fs.cpSync('./public', './dist', { recursive: true });
@@ -40,7 +42,7 @@ async function patchJS() {
 
     await writeFile(
         "patch/patched.js",
-        `${patched}\n\n${appendJs}`
+        `${replaceJs(patched)}\n\n${appendJs}`
     );
 
     console.log("main.jsのパッチに成功しました。");

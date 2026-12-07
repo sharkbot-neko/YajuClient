@@ -1,7 +1,10 @@
 import { registerCommands } from "./commands/register.js";
 import CommandsEvent from "./events/commands.js";
+import type { OnElementCreatedCallback } from "./types/client.js";
 
 class YajuClient {
+    version: string = "1.0.0-alphe"
+
     constructor() {
         if (!location.href.startsWith("https://homonster810.pages.dev")) {
             alert("このページは対応していません。")
@@ -24,6 +27,8 @@ class YajuClient {
         this.notify("[System] 「/」キーでコマンドを入力できます。")
 
         this.register();
+
+        this.addCredits("野獣クライアント", "ねこDev")
     }
 
     removePrefix(string: string, prefix: string) {
@@ -117,6 +122,67 @@ class YajuClient {
 
         // コマンドの登録
         registerCommands(this);
+    }
+
+    onElementCreated(type: "create" | "change", selector: string, callback: OnElementCreatedCallback, root = document.body, auto_cancel: boolean = false) {
+        const notified = new WeakSet();
+
+        const checkAndNotify = (node: Element | Node) => {
+            if (!(node instanceof Element)) return;
+
+            if (node.matches(selector) && !notified.has(node)) {
+                notified.add(node);
+                callback(node);
+            }
+
+            node.querySelectorAll(selector).forEach((child) => {
+                if (!notified.has(child)) {
+                    notified.add(child);
+                    callback(child);
+                }
+            });
+        };
+
+        root.querySelectorAll(selector).forEach(checkAndNotify);
+
+        const observer = new MutationObserver((mutations, obs) => {
+            for (const mutation of mutations) {
+                for (const addedNode of mutation.addedNodes) {
+                    checkAndNotify(addedNode);
+                }
+            }
+            if (auto_cancel) obs.disconnect();
+        });
+
+        if (type == "create") {
+            observer.observe(root, {
+                childList: true,
+                subtree: true,
+            });
+        } else {
+            observer.observe(root, {
+                attributes: true,
+                childList: true,
+                characterData: true,
+                subtree: true,
+            });
+        }
+
+        return observer;
+    }
+
+    addCredits(label: string, value: string) {
+        const credits_list = document.getElementsByClassName("credits-list");
+        if (!credits_list[0]) return;
+
+        const labelElement = document.createElement("dt");
+        labelElement.textContent = label;
+
+        const valueElement = document.createElement("dd");
+        valueElement.textContent = value;
+
+        credits_list[0].appendChild(labelElement);
+        credits_list[0].appendChild(valueElement);
     }
 }
 
