@@ -8,6 +8,8 @@ class YajuClient {
             return;
         }
 
+        this.init()
+
         // if (location.search.includes("debug")) {
         //     this.init();
         // } else {
