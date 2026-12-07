@@ -62,6 +62,9 @@ class Event {
 
                     const command = (inputBar as HTMLInputElement).value;
                     if (!command) return;
+
+                    window.__clientPatch.events.emit("playSfxRequest", "button")
+
                     this.processCommand(command);
 
                     removeInputBar();

@@ -99,6 +99,6 @@ window.__clientPatch = {
 	events
 }
 
-window.__clientPatch.events.on("test", () => {
-    console.log("ゲームからhelloworld.")
+events.on("playSfxRequest", (name, volume = 1, rate = 1, peakIn = null, duration = null, allowOverlap = false) => {
+    voices.sfx(name, volume, rate, peakIn, duration, allowOverlap);
 })

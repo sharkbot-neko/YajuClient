@@ -13,6 +13,11 @@ class TestCommand {
             this.client.notify("[Test] 例: /test [none]");
             return;
         }
+
+        const action = commands[1];
+        if (action == "sfx1") {
+            window.__clientPatch.events.emit("playSfxRequest", "button")
+        }
     }
 }
 
