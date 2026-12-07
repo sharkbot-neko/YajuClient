@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/patched.js"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https://homonster810\\.pages\\.dev/js/main\\.js(\\?.*)?$",
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  }
+]

@@ -8,12 +8,12 @@ class YajuClient {
             return;
         }
 
-        if (location.search.includes("debug")) {
-            this.init();
-        } else {
-            alert("デバッグモードが有効である必要があります。\nリダイレクトしています..")
-            location.href = "https://homonster810.pages.dev/?debug"
-        }
+        // if (location.search.includes("debug")) {
+        //     this.init();
+        // } else {
+        //     alert("デバッグモードが有効である必要があります。\nリダイレクトしています..")
+        //     location.href = "https://homonster810.pages.dev/?debug"
+        // }
     }
 
     init() {

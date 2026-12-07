@@ -3,6 +3,10 @@
     "name": "YajuClient",
     "version": "1.0.0",
     "description": "ホモンスターハンターのクライアントMod",
+    "permissions": ["declarativeNetRequest"],
+    "host_permissions": [
+        "https://homonster810.pages.dev/*"
+    ],
     "content_scripts": [
         {
             "matches": [
@@ -13,6 +17,25 @@
             ],
             "run_at": "document_idle",
             "world": "MAIN"
+        }
+    ],
+    "declarative_net_request": {
+        "rule_resources": [
+            {
+                "id": "replace_rules",
+                "enabled": true,
+                "path": "rules.json"
+            }
+        ]
+    },
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "patched.js"
+            ],
+            "matches": [
+                "https://homonster810.pages.dev/*"
+            ]
         }
     ]
 }
