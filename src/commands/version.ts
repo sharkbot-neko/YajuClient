@@ -1,6 +1,6 @@
 import type YajuClient from "../client.js";
 
-class Command {
+class VersionCommand {
     commandName = "version";
     client: YajuClient
 
@@ -13,4 +13,4 @@ class Command {
     }
 }
 
-export default Command;
+export default VersionCommand;

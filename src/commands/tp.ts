@@ -1,6 +1,6 @@
 import type YajuClient from "../client.js";
 
-class Command {
+class TpCommand {
     commandName = "tp";
     client: YajuClient
 
@@ -34,4 +34,4 @@ class Command {
     }
 }
 
-export default Command;
+export default TpCommand;

@@ -5,7 +5,8 @@ export {};
 
 interface GameClass {
     CONFIG: Config,
-    player: Player
+    player: Player,
+    hunt: any
 }
 
 declare global {
