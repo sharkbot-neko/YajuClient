@@ -22,16 +22,17 @@
     "declarative_net_request": {
         "rule_resources": [
             {
-                "id": "replace_rules",
+                "id": "replace_main",
                 "enabled": true,
-                "path": "rules.json"
+                "path": "replace/main.json"
             }
         ]
     },
     "web_accessible_resources": [
         {
             "resources": [
-                "patched.js"
+                "patched.js",
+                "patches/*"
             ],
             "matches": [
                 "https://homonster810.pages.dev/*"

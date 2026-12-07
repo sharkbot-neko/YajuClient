@@ -42,12 +42,15 @@ async function patchJS() {
 
     await writeFile(
         "patch/patched.js",
-        `${replaceJs(patched)}\n\n${appendJs}`
+        `${replaceJs(patched)}
+
+${appendJs}`
     );
 
     console.log("main.jsのパッチに成功しました。");
 
     await cp("./patch/patched.js", "./dist/patched.js");
+    await cp("./patch/patches", "./dist/patches", { recursive: true });
 }
 
 await patchJS();

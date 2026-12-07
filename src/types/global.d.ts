@@ -1,5 +1,6 @@
 import type { Config } from "./config.js";
 import type { Player } from "./player.js";
+import type { ClientEventEmitter } from "./client.ts";
 
 export {};
 
@@ -9,8 +10,13 @@ interface GameClass {
     hunt: any
 }
 
+interface ClientPatch {
+    events: ClientEventEmitter; // ContentScriptとゲームが通信するためのイベント
+}
+
 declare global {
     interface Window {
         __game: Partial<GameClass>;
+        __clientPatch: ClientPatch;
     }
 }

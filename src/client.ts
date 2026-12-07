@@ -28,7 +28,7 @@ class YajuClient {
 
         this.register();
 
-        this.addCredits("野獣クライアント", "ねこDev")
+        this.addCredits("野獣クライアント", "ねこDev");
     }
 
     removePrefix(string: string, prefix: string) {

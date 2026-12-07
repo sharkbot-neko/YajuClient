@@ -158,3 +158,5 @@ vite.config.ts.timestamp-*
 
 patch/main.js
 patch/patched.js
+
+dumped_js

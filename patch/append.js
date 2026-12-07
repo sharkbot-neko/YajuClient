@@ -1,6 +1,8 @@
 // YajuClient!!
 // Created by ねこDev
 
+import { events } from "./patches/events.js";
+
 // 強制的にdebugを有効化
 const hunt = (ch = 'tono', mon = 'tadokoros', diff = 'normal') => {
 	selectMonster(mon);
@@ -92,3 +94,11 @@ window.__game = {get discoLights() {
 	showGuildPage,
 	openGuildEdit
 };
+
+window.__clientPatch = {
+	events
+}
+
+window.__clientPatch.events.on("test", () => {
+    console.log("ゲームからhelloworld.")
+})
