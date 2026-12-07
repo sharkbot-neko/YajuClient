@@ -5,8 +5,9 @@ import TpCommand from "./tp.js";
 import VersionCommand from "./version.js";
 import TestCommand from "./test.js";
 import HuntCommand from "./hunt.js";
+import IdChangeCommand from "./idchange.js";
 
-export const commandsList = [TpCommand, VersionCommand, TestCommand, HuntCommand]
+export const commandsList = [TpCommand, VersionCommand, TestCommand, HuntCommand, IdChangeCommand]
 
 export function registerCommands(client: YajuClient) {
     for (const Command of commandsList) {

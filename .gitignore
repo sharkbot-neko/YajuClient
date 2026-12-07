@@ -160,3 +160,5 @@ patch/main.js
 patch/patched.js
 
 dumped_js
+
+*.zip
