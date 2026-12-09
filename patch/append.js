@@ -2,6 +2,7 @@
 // Created by ねこDev
 
 import { events } from "./patches/events.js";
+import { hooks, HookManager, createHook } from "./patches/hook.js";
 
 // 強制的にdebugを有効化
 const hunt = (ch = 'tono', mon = 'tadokoros', diff = 'normal') => {
@@ -96,7 +97,10 @@ window.__game = {get discoLights() {
 };
 
 window.__clientPatch = {
-	events
+	events,
+	hooks,
+	HookManager,
+	createHook
 }
 
 events.on("playSfxRequest", (name, volume = 1, rate = 1, peakIn = null, duration = null, allowOverlap = false) => {
