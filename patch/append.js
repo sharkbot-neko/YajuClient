@@ -23,6 +23,9 @@ window.__game = {get discoLights() {
 	set gameTime(v) {
 		gameTime = v;
 	},
+	get onlineUi() {
+		return onlineUi;
+	},
 	get hall() {
 		return hall;
 	},
