@@ -29,6 +29,10 @@ class YajuClient {
         this.register();
 
         this.addCredits("野獣クライアント", "ねこDev");
+
+        document.getElementById("btn-title-start")?.addEventListener("click", () => {
+            this.notify("[System] ゲームがロードされました。")
+        })
     }
 
     removePrefix(string: string, prefix: string) {

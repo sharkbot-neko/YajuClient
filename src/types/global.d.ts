@@ -9,7 +9,8 @@ interface GameClass {
     CONFIG: Config,
     player: Player,
     hunt: any,
-    onlineUi: OnlineUi
+    onlineUi: OnlineUi,
+    mode: 'title' | 'difficulty' | 'movie' | 'playing' | 'paused' | 'result'
 }
 
 interface ClientPatch {
