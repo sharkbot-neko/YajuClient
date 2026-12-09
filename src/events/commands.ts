@@ -40,6 +40,8 @@ class Event {
                     return
                 };
 
+                e.preventDefault();
+
                 const inputBar = this.client.showCommandBar("/");
                 if (!inputBar) {
                     this.client.notify("入力バーの呼び出し失敗")

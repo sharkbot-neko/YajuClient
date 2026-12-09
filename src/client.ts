@@ -68,7 +68,7 @@ class YajuClient {
         Object.assign(text.style, {
             display: "block",
             color: "#ffffff",
-            backgroundColor: "rgba(0, 0, 0, 0.3)",
+            backgroundColor: "rgba(0, 0, 0, 0.5)",
             marginTop: "8px",
             borderRadius: "6px",
             fontSize: "14px",
@@ -87,33 +87,66 @@ class YajuClient {
 
     showCommandBar(defaultInput: string = "/") {
         const hud = this.getHud();
-        if (!hud) return;
+        if (!hud) return null;
 
-        var comamndsInput = document.getElementById("client-commands-input");
-        if (comamndsInput) return comamndsInput;
+        const existing = document.getElementById("client-commands-input") as HTMLInputElement | null;
+        if (existing) {
+            existing.focus();
+            existing.setSelectionRange(existing.value.length, existing.value.length);
+            return existing;
+        }
 
-        comamndsInput = document.createElement("input");
-        Object.assign(comamndsInput.style, {
-            display: "sticky",
-            padding: "1px",
-            marginTop: "8px",
-            borderRadius: "6px",
-            fontSize: "14px",
-            zIndex: "9999",
-            pointerEvents: "none",
+        const commandsInput = document.createElement("input");
+        commandsInput.id = "client-commands-input";
+        commandsInput.type = "text";
+        commandsInput.autocomplete = "off";
+        commandsInput.spellcheck = false;
+        commandsInput.placeholder = "コマンドを入力…（例: /help）";
+        commandsInput.value = defaultInput;
+
+        Object.assign(commandsInput.style, {
             position: "fixed",
+            left: "50%",
+            bottom: "24px",
+            transform: "translateX(-50%)",
+            width: "min(560px, calc(100vw - 32px))",
+            boxSizing: "border-box",
+            padding: "10px 18px",
+            margin: "0",
+            border: "1px solid rgba(255, 255, 255, 0.35)",
+            borderRadius: "10px",
+            fontSize: "15px",
+            fontFamily: "inherit",
+            lineHeight: "1.4",
             color: "#ffffff",
-            backgroundColor: "rgba(0, 0, 0, 0.3)",
-            bottom: "0",
+            caretColor: "#ffffff",
+            backgroundColor: "rgba(0, 0, 0, 0.65)",
+            backdropFilter: "blur(6px)",
+            boxShadow: "0 4px 16px rgba(0, 0, 0, 0.45)",
+            outline: "none",
+            zIndex: "9999",
+            pointerEvents: "auto",
+            transition: "border-color 0.15s ease, box-shadow 0.15s ease",
         });
-        comamndsInput.id = "client-commands-input"
-        hud.appendChild(comamndsInput);
 
-        comamndsInput.focus();
+        const applyFocusStyle = (focused: boolean) => {
+            if (focused) {
+                commandsInput.style.borderColor = "rgba(120, 200, 255, 0.9)";
+                commandsInput.style.boxShadow = "0 0 0 3px rgba(120, 200, 255, 0.25), 0 6px 20px rgba(0, 0, 0, 0.55)";
+            } else {
+                commandsInput.style.borderColor = "rgba(255, 255, 255, 0.35)";
+                commandsInput.style.boxShadow = "0 4px 16px rgba(0, 0, 0, 0.45)";
+            }
+        };
+        commandsInput.addEventListener("focus", () => applyFocusStyle(true));
+        commandsInput.addEventListener("blur", () => applyFocusStyle(false));
 
-        comamndsInput.textContent = defaultInput;
+        hud.appendChild(commandsInput);
 
-        return comamndsInput;
+        commandsInput.focus();
+        commandsInput.setSelectionRange(commandsInput.value.length, commandsInput.value.length);
+
+        return commandsInput;
     }
 
     register() {
