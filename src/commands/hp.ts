@@ -16,7 +16,7 @@ class HPCommand {
 
         const action = commands[1];
         const hp = Number(commands[2]);
-        if (!Number.isNaN(hp)) {
+        if (Number.isNaN(hp)) {
             this.client.notify("[HP] HPは数字で入力してください。")
             return;
         }
