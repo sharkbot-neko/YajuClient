@@ -8,8 +8,9 @@ import HuntCommand from "./hunt.js";
 import IdChangeCommand from "./idchange.js";
 import IpCommand from "./ip.js";
 import EspCommand from "./esp.js";
+import HPCommand from "./hp.js";
 
-export const commandsList = [TpCommand, VersionCommand, TestCommand, HuntCommand, IdChangeCommand, IpCommand, EspCommand]
+export const commandsList = [TpCommand, VersionCommand, TestCommand, HuntCommand, IdChangeCommand, IpCommand, EspCommand, HPCommand]
 
 export function registerCommands(client: YajuClient) {
     for (const Command of commandsList) {
