@@ -1,5 +1,6 @@
 import { registerCommands } from "./commands/register.js";
 import CommandsEvent from "./events/commands.js";
+import { startMemberHistory } from "./lib/memberHistory.js";
 import type { OnElementCreatedCallback } from "./types/client.js";
 
 class YajuClient {
@@ -25,6 +26,8 @@ class YajuClient {
         this.notify("[System] YajuClient is Ready.");
         this.notify("[System] Created by ねこDev");
         this.notify("[System] 「/」キーでコマンドを入力できます。")
+
+        startMemberHistory();
 
         this.register();
 
